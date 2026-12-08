@@ -1,8 +1,10 @@
 # Sclaria – Multilingual Text-to-Speech
 
-![Sclaria Preview](screenshots/sclaria-preview.png)
-
 Sclaria is a multilingual Text-to-Speech web application that converts written text into natural-sounding speech in eight languages using locally running Piper TTS voice models.
+
+## Preview
+
+![Sclaria Preview](screenshots/sclaria-preview.png)
 
 ## Features
 
@@ -72,14 +74,14 @@ Text-to-Speech/
 
 ### 1. Clone the Repository
 
-```bash
-git clone https://github.com/jothsnanagaraju1318-lgtm/Sclaria.git
-cd Sclaria
+```powershell
+git clone https://github.com/jothsnanagaraju1318-lgtm/Text-to-Speech.git
+cd Text-to-Speech
 ```
 
 ### 2. Backend Setup
 
-Open a terminal:
+Open a terminal from the project root:
 
 ```powershell
 cd backend
@@ -88,7 +90,7 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-Place the required Piper ONNX voice models and their matching JSON configuration files inside `backend/models/`.
+Download the required Piper voice models and their matching JSON configuration files. Place them inside `backend/models/`.
 
 Start the backend:
 
@@ -96,9 +98,7 @@ Start the backend:
 python app.py
 ```
 
-The Flask backend runs at:
-
-`http://127.0.0.1:5000`
+Backend URL: `http://127.0.0.1:5000`
 
 ### 3. Frontend Setup
 
@@ -112,13 +112,48 @@ npm run dev
 
 Open the local URL displayed by Vite in your browser.
 
+## API Documentation
+
+The Flask backend provides the following endpoints.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Returns a welcome message |
+| GET | `/api/health` | Checks backend connection |
+| GET | `/api/languages` | Returns available languages |
+| POST | `/api/tts` | Generates speech and returns a WAV audio file |
+
+### Text-to-Speech Request
+
+**Endpoint:** `POST /api/tts`
+
+Request body:
+
+```json
+{
+  "text": "Hello, welcome to Sclaria!",
+  "language": "en-US",
+  "speed": 1.0
+}
+```
+
+Supported speech speeds: `0.75`, `1.0` and `1.25`.
+
+The API validates the input text, language and speed before generating audio. It returns a WAV file when speech generation succeeds.
+
 ## Voice Models
 
-The voice models are not included in this repository. Download the required Piper voice models and their matching configuration files from the official Piper voice repository:
+Voice model files are not included in this repository.
+
+Download the required Piper voice models and their matching configuration files from:
 
 https://huggingface.co/rhasspy/piper-voices
 
-Place them inside `backend/models/` using the filenames expected by the backend application.
+Place the files inside `backend/models/` using the filenames expected by the backend application.
+
+The `/api/languages` endpoint lists only languages whose model and configuration files are available.
+
+Check the licenses of individual voice models before redistributing them.
 
 ## Developer
 
